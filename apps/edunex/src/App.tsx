@@ -1,22 +1,41 @@
+import { EyeOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
-  Presentation, Monitor, ArrowRight, ArrowLeft,
-  ShieldCheck, WifiOff, EyeOff, Settings2,
+  Monitor, ShieldCheck, WifiOff, Settings2,
 } from "lucide-react";
 
+import { invoke } from "@tauri-apps/api/core";
 import TeacherDashboard from "./TeacherDashboard";
 import StorageIndicator from "./components/StorageIndicator";
 import { useStorageStatus } from "./hooks/useStorageStatus";
 import logo from "./assets/edunex.svg";
 import "./App.css";
 
-type Mode = "teacher" | "student" | null;
+type Access = { role: string; initialized: boolean; authenticated: boolean };
 type Theme = "dark" | "light";
 type Preference = Theme | "system";
 
 function App() {
   const storageState = useStorageStatus();
-  const [mode, setMode] = useState<Mode>(null);
+  const [access, setAccess] = useState<Access | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  useEffect(() => {
+    const hide = () => setShowPassword(false);
+    window.addEventListener("blur", hide);
+    return () => window.removeEventListener("blur", hide);
+  }, []);
+  async function refresh() {
+    try { setAccess(await invoke<Access>("access_status")); }
+    catch { setAccess(null); setError("No se pudo verificar la instalación."); }
+  }
+  useEffect(() => { void refresh(); const timer = window.setInterval(() => { void refresh(); }, 5000); return () => window.clearInterval(timer); }, []);
+  async function logout() {
+    setAccess(null);
+    try { await invoke("logout_teacher"); await refresh(); }
+    catch { setError("No se pudo cerrar la sesión. Cierra la aplicación."); }
+  }
   const [preference, setPreference] = useState<Preference>("dark");
 
   const [systemDark, setSystemDark] = useState(
@@ -62,17 +81,17 @@ function App() {
     );
   }
 
-  if (mode === "teacher") {
+  if (access?.role === "teacher" && access.authenticated) {
     return (
       <TeacherDashboard
         theme={theme}
         toggleTheme={toggleTheme}
-        onBack={() => setMode(null)}
+        onBack={() => { void logout(); }}
       />
     );
   }
 
-  if (mode === "student") {
+  if (access?.role === "student") {
     return (
       <main className="app" data-theme={theme}>
         <header className="brandbar">
@@ -120,13 +139,7 @@ function App() {
               </div>
             </div>
 
-            <button
-              className="secondary-button"
-              onClick={() => setMode(null)}
-            >
-              <ArrowLeft size={16} />
-              Volver a la selección de modo
-            </button>
+
           </div>
         </section>
 
@@ -154,56 +167,48 @@ function App() {
 
           <h1>Bienvenido a Edunex</h1>
 
-          <p className="page-description">
-            Selecciona cómo deseas utilizar la aplicación.
-          </p>
-
-          <div className="mode-grid">
-            <button
-              className="mode-card"
-              onClick={() => setMode("teacher")}
-            >
-              <div className="mode-symbol teacher-symbol">
-                <Presentation size={30} />
-              </div>
-
-              <h2>Docente</h2>
-
-              <p>
-                Visualiza equipos y administra las actividades
-                del aula.
-              </p>
-
-              <div className="mode-link">
-                Continuar como docente <ArrowRight size={17} />
-              </div>
-            </button>
-
-            <button
-              className="mode-card"
-              onClick={() => setMode("student")}
-            >
-              <div className="mode-symbol student-symbol">
-                <Monitor size={30} />
-              </div>
-
-              <h2>Estudiante</h2>
-
-              <p>
-                Conecta este equipo al aula y participa
-                en las actividades.
-              </p>
-
-              <div className="mode-link">
-                Continuar como estudiante <ArrowRight size={17} />
-              </div>
-            </button>
-          </div>
-
-          <p className="preview-notice">
-            Vista previa de desarrollo.
-            La selección no concede permisos reales.
-          </p>
+          <p className="page-description">Configuración y autenticación de desarrollo</p>
+          {access?.role === "teacher" ? (
+            <form className="access-form" onSubmit={async event => {
+              event.preventDefault();
+              const form = event.currentTarget;
+              const data = new FormData(form);
+              setBusy(true); setError("");
+              try {
+                const credentials = { username: String(data.get("username")), password: String(data.get("password")) };
+                if (!access.initialized) await invoke("register_teacher", { ...credentials, displayName: String(data.get("displayName")) });
+                else await invoke("login_teacher", credentials);
+                await refresh();
+              } catch (reason) { setError(String(reason)); }
+              finally { form.reset(); setShowPassword(false); setBusy(false); }
+            }}>
+              <h2>{access.initialized ? "Iniciar sesión" : "Registrar primer docente"}</h2>
+              <label>Usuario<input name="username" required minLength={3} maxLength={32} autoComplete="username" /></label>
+              {!access.initialized && <label>Nombre<input name="displayName" required maxLength={100} /></label>}
+              <label>Contraseña<span className="password-field"><input name="password" type={showPassword ? "text" : "password"} required minLength={access.initialized ? 1 : 12} maxLength={256} autoComplete={access.initialized ? "current-password" : "new-password"} /><button type="button" className="password-toggle" aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}><svg
+    className={`password-eye ${!showPassword ? "is-visible" : ""}`}
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+>
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+    <circle cx="12" cy="12" r="3" />
+    <path
+        className="password-eye-slash"
+        d="M3 3L21 21"
+        pathLength="1"
+    />
+</svg></button></span></label>
+              <button className="secondary-button" disabled={busy}>{busy ? "Procesando…" : access.initialized ? "Entrar" : "Registrar"}</button>
+            </form>
+          ) : <p className="preview-notice">{access?.role === "unconfigured" ? "Instalación sin configurar. Usa el script de aprovisionamiento de desarrollo y reinicia Edunex." : access?.role === "invalid" ? "Configuración inválida. Acceso bloqueado." : "Verificando instalación…"}</p>}
+          {error && <p role="alert" className="preview-notice">{error}</p>}
         </div>
       </section>
 

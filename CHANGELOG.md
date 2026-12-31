@@ -69,6 +69,6 @@
 - Centralización segura de los archivos propios.
 - Migración autorizada entre unidades con recuperación ante fallos.
 - Evaluación futura de distribuciones portable y MSIX.
-- Edunex Remote como aplicación móvil complementaria posterior a 1.0.0.
+- Edunex Remote como aplicación móvil complementaria prevista para la versión 1.1.0.
 
 La versión 0.1.0 todavía no ha sido publicada.

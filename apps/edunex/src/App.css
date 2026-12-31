@@ -1098,3 +1098,61 @@ button:active:not(:disabled) {
   -webkit-user-select: text;
   user-select: text;
 }
+
+.access-form { display: grid; gap: 12px; width: min(100%, 360px); margin: 20px auto; text-align: left; }
+.access-form label { display: grid; gap: 5px; }
+.access-form input { font: inherit; color: inherit; background: transparent; border: 1px solid #64748b; border-radius: 6px; padding: 10px; }
+
+.password-field { position: relative; display: block; }
+.password-field input { box-sizing: border-box; width: 100%; padding-right: 48px; }
+.password-field input::-ms-reveal, .password-field input::-ms-clear { display: none; }
+.password-toggle { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: transparent; color: inherit; cursor: pointer; border-radius: 5px; }
+.password-toggle:focus-visible { outline: 2px solid #438cf5; }
+
+/* Animated password visibility icon */
+
+.password-toggle .password-eye {
+    display: block;
+    flex-shrink: 0;
+    transform: none;
+    animation: none;
+    transition: none;
+}
+
+.password-eye-slash {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 220ms ease-in-out;
+}
+
+.password-eye.is-visible .password-eye-slash {
+    stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .password-eye-slash {
+        transition: none;
+    }
+}
+
+
+/* Password toggle position fix */
+
+.app .password-toggle,
+.app .password-toggle:hover,
+.app .password-toggle:focus,
+.app .password-toggle:focus-visible,
+.app .password-toggle:active {
+    top: 50%;
+    transform: translateY(-50%) !important;
+    translate: none !important;
+    scale: none !important;
+    animation: none !important;
+    transition: color 150ms ease,
+                background-color 150ms ease;
+}
+
+.app .password-toggle .password-eye {
+    transform: none !important;
+    animation: none !important;
+}

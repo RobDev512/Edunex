@@ -569,7 +569,7 @@ el cumplimiento de una fecha o porcentaje estimado.
 Estas funcionalidades tienen un seguimiento independiente
 y no forman parte del porcentaje del checklist maestro.
 
-### 9.1. Edunex Remote
+### 9.1. Edunex Remote - Version 1.1.0
 
 Aplicacion movil complementaria para administrar una
 sesion docente desde un telefono o tablet.

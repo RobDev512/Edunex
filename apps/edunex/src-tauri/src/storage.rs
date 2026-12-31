@@ -7,7 +7,7 @@ use std::sync::Mutex;
 use std::{fs, path::PathBuf};
 
 pub struct StorageState {
-    database: Mutex<Database>,
+    pub(crate) database: Mutex<Database>,
 }
 
 impl StorageState {
@@ -44,7 +44,12 @@ pub fn development_database_path() -> Result<PathBuf, String> {
     let directory = PathBuf::from(local_app_data)
         .join("Edunex")
         .join("development")
-        .join("data");
+        .join(match std::env::var("EDUNEX_DEV_PROFILE").as_deref() {
+            Ok("student") => "student-data",
+            Ok("unconfigured") => "unconfigured-data",
+            Ok("teacher") | Err(std::env::VarError::NotPresent) => "data",
+            _ => return Err("Perfil de desarrollo invalido.".to_string()),
+        });
 
     fs::create_dir_all(&directory)
         .map_err(|_| "No se pudo crear el directorio de desarrollo.".to_string())?;

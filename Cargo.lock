@@ -827,7 +827,10 @@ version = "0.1.0"
 dependencies = [
  "edunex-security",
  "rusqlite",
+ "serde",
+ "serde_json",
  "tempfile",
+ "uuid",
 ]
 
 [[package]]

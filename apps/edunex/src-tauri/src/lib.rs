@@ -1,3 +1,4 @@
+mod access;
 mod storage;
 
 use storage::{StorageState, StorageStatus};
@@ -30,10 +31,17 @@ pub fn run() {
             let storage = initialize_storage().map_err(std::io::Error::other)?;
 
             app.manage(storage);
+            app.manage(access::AccessState::initialize());
 
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![storage_status])
+        .invoke_handler(tauri::generate_handler![
+            storage_status,
+            access::access_status,
+            access::register_teacher,
+            access::login_teacher,
+            access::logout_teacher
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

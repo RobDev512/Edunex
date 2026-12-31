@@ -110,7 +110,7 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
           title: "Archivo",
           items: [
             {
-              label: "Volver a selección de modo",
+              label: "Cerrar sesión",
               action: onBack,
             },
           ],
