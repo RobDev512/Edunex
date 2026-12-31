@@ -1047,3 +1047,54 @@ button:active:not(:disabled) {
   }
 }
 
+
+/* Storage status indicator */
+
+.storage-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.storage-indicator.storage-loading,
+.storage-indicator.storage-loading svg {
+  color: var(--muted);
+}
+
+.storage-indicator.storage-ready,
+.storage-indicator.storage-ready svg {
+  color: #22c78b;
+}
+
+.storage-indicator.storage-error,
+.storage-indicator.storage-error svg {
+  color: #f87171;
+}
+
+.app[data-theme="light"] .storage-ready,
+.app[data-theme="light"] .storage-ready svg {
+  color: #047857;
+}
+
+.app[data-theme="light"] .storage-error,
+.app[data-theme="light"] .storage-error svg {
+  color: #b91c1c;
+}
+
+/* Desktop text selection */
+
+.app {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app input,
+.app textarea,
+.app [contenteditable="true"],
+.app [contenteditable="plaintext-only"],
+.app .selectable-text,
+.app .selectable-text * {
+  -webkit-user-select: text;
+  user-select: text;
+}

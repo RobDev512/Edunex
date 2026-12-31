@@ -5,6 +5,8 @@ import {
 } from "lucide-react";
 
 import TeacherDashboard from "./TeacherDashboard";
+import StorageIndicator from "./components/StorageIndicator";
+import { useStorageStatus } from "./hooks/useStorageStatus";
 import logo from "./assets/edunex.svg";
 import "./App.css";
 
@@ -13,6 +15,7 @@ type Theme = "dark" | "light";
 type Preference = Theme | "system";
 
 function App() {
+  const storageState = useStorageStatus();
   const [mode, setMode] = useState<Mode>(null);
   const [preference, setPreference] = useState<Preference>("dark");
 
@@ -206,6 +209,7 @@ function App() {
 
       <footer className="statusbar">
         <span>GNU GPL v3.0</span>
+        <StorageIndicator state={storageState} />
         <span className="toolbar-spacer" />
         <span>Edunex 0.1.0</span>
       </footer>

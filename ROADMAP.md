@@ -77,6 +77,7 @@ duraciones fijas asignadas a cada etapa.
 - [x] Implementar los temas claro, oscuro y automatico.
 - [x] Implementar menus y panel lateral contraible.
 - [x] Incorporar animaciones iniciales y movimiento reducido.
+- [x] Controlar la seleccion de textos de la interfaz y conservar las excepciones editables.
 - [ ] Implementar la barra de titulo personalizada.
 - [ ] Preservar las funciones nativas de ventanas de Windows.
 - [ ] Implementar la persistencia de preferencias visuales.
@@ -104,7 +105,11 @@ duraciones fijas asignadas a cada etapa.
 - [x] Implementar la verificacion local de credenciales.
 - [x] Validar la persistencia de cuentas.
 - [x] Validar las pruebas iniciales de seguridad y almacenamiento.
-- [ ] Integrar SQLite con el backend de Tauri.
+- [x] Integrar SQLite con el backend de Tauri.
+- [x] Implementar el almacenamiento persistente de desarrollo.
+- [x] Administrar centralizadamente la conexion SQLite.
+- [x] Implementar la comunicacion tipada entre React y Rust.
+- [x] Implementar el indicador real de disponibilidad del almacenamiento.
 - [ ] Proteger los archivos de configuracion y almacenamiento.
 - [ ] Implementar la configuracion inicial autorizada.
 - [ ] Implementar el registro inicial del docente.
@@ -217,6 +222,19 @@ duraciones fijas asignadas a cada etapa.
 ### Etapa 09 — Distribución y lanzamiento
 
 - [ ] Crear el instalador unificado de Edunex.
+- [ ] Permitir seleccionar la unidad y carpeta de instalacion.
+- [ ] Integrar las dependencias distribuibles sin requerir herramientas de desarrollo.
+- [ ] Centralizar los archivos propios de Edunex cuando sea seguro.
+- [ ] Proteger los directorios sensibles mediante permisos NTFS.
+- [ ] Validar instalaciones en unidades distintas de C:.
+- [ ] Conservar la ubicacion instalada durante las actualizaciones.
+- [ ] Implementar la limpieza controlada de datos durante la desinstalacion.
+- [ ] Implementar la migracion autorizada entre unidades.
+- [ ] Implementar un ejecutable auxiliar para migrar la instalacion.
+- [ ] Implementar respaldo y verificacion de integridad durante la migracion.
+- [ ] Actualizar servicios, accesos directos y referencias de Windows.
+- [ ] Implementar la recuperacion ante migraciones fallidas.
+- [ ] Validar la conservacion de identidad, permisos y dispositivos vinculados.
 - [ ] Validar la configuración de ambos modos durante la instalación.
 - [ ] Documentar la instalación y configuración.
 - [ ] Crear los manuales de usuario.
@@ -307,6 +325,9 @@ transversales durante todo el desarrollo.
 - Bloqueo y desbloqueo autorizado.
 - Indicadores visibles de supervisión.
 - Instalador único para Windows.
+- Seleccion personalizada de unidad y carpeta de instalacion.
+- Distribucion autocontenida de las dependencias propias.
+- Proteccion de archivos sensibles y limpieza controlada.
 - Configuración inicial sencilla.
 
 ### P1 — Funcionalidades prioritarias adicionales
@@ -318,6 +339,7 @@ transversales durante todo el desarrollo.
 - Distribución y recolección de trabajos.
 - Configuración de calidad de transmisión.
 - Modo de pantalla completa.
+- Migracion segura de la instalacion entre unidades.
 
 ### P2 — Incorporaciones posteriores
 
@@ -339,6 +361,10 @@ transversales durante todo el desarrollo.
 - Canales estable y beta.
 - Control administrativo de actualizaciones.
 - Proteccion de sesiones activas del aula.
+- Instalacion en unidades compatibles distintas de C:.
+- Conservacion de la ruta instalada durante las actualizaciones.
+- Migracion autorizada entre unidades con respaldo y recuperacion.
+- Conservacion de identidad, cuentas, configuraciones y vinculaciones.
 
 El sistema de actualizaciones debe estar implementado,
 integrado y validado antes del lanzamiento estable.
@@ -475,7 +501,7 @@ continuan pendientes de validacion.
 | Arquitectura | 90% |
 | Infraestructura de desarrollo | 95% |
 | Interfaz grafica | 65% |
-| Almacenamiento | 30% |
+| Almacenamiento | 40% |
 | Seguridad y autenticacion | 25% |
 | Comunicacion LAN | 15% |
 | Captura y transmision | 15% |
@@ -493,7 +519,14 @@ continuan pendientes de validacion.
 ### Evidencias disponibles
 
 - Siete prototipos tecnicos documentados.
-- Dieciocho pruebas automatizadas aprobadas.
+- Veintiuna pruebas automatizadas aprobadas.
+- Integracion de SQLite con el backend de Tauri.
+- Base de datos persistente de desarrollo.
+- Comunicacion real entre React y Rust.
+- Indicador de almacenamiento validado visualmente en tema oscuro.
+- Control de seleccion de textos de interfaz validado.
+- Compilacion y analisis estatico en desarrollo y release.
+- Almacenamiento protegido de produccion pendiente.
 - Compilacion de Rust, React y TypeScript validada.
 - Analisis estatico mediante Clippy.
 - Repositorio publico e integracion continua operativos.
@@ -526,7 +559,70 @@ el cumplimiento de una fecha o porcentaje estimado.
 
 ### Checklist maestro ampliado
 
-- Tareas completadas: 62
-- Tareas pendientes: 156
-- Tareas totales: 218
-- Cumplimiento del checklist: 28.44%
+- Tareas completadas: 68
+- Tareas pendientes: 168
+- Tareas totales: 236
+- Cumplimiento del checklist: 28.81%
+
+## 9. Expansiones posteriores a Edunex 1.0.0
+
+Estas funcionalidades tienen un seguimiento independiente
+y no forman parte del porcentaje del checklist maestro.
+
+### 9.1. Edunex Remote
+
+Aplicacion movil complementaria para administrar una
+sesion docente desde un telefono o tablet.
+
+La computadora docente conserva la responsabilidad de
+administrar las conexiones con los equipos estudiantes.
+
+- [ ] Evaluar Tauri 2 Mobile y las herramientas de Android.
+- [ ] Disenar la interfaz movil adaptable.
+- [ ] Implementar vinculacion mediante QR temporal de un solo uso.
+- [ ] Implementar confirmacion de vinculacion desde la computadora docente.
+- [ ] Implementar autenticacion y revocacion de dispositivos moviles.
+- [ ] Implementar comunicacion cifrada en red local.
+- [ ] Visualizar equipos conectados.
+- [ ] Visualizar miniaturas en tiempo real.
+- [ ] Visualizar pantallas individuales.
+- [ ] Enviar mensajes al aula.
+- [ ] Bloquear y desbloquear equipos de forma autorizada.
+- [ ] Administrar grupos.
+- [ ] Iniciar y finalizar sesiones de supervision autorizada.
+- [ ] Controlar presentaciones.
+- [ ] Implementar notificaciones.
+- [ ] Evaluar asistencia remota mediante controles tactiles.
+- [ ] Evaluar distribucion de archivos.
+- [ ] Validar compatibilidad con telefonos y tablets Android.
+- [ ] Evaluar compatibilidad con iOS.
+- [ ] Evaluar acceso seguro fuera de la red local.
+
+El QR no debe contener contrasenas ni conceder permisos
+permanentes por si mismo.
+
+El acceso fuera de la red local requiere una evaluacion
+independiente de seguridad, privacidad y conectividad.
+
+### 9.2. Distribuciones alternativas
+
+- [ ] Evaluar una edicion portable de Edunex.
+- [ ] Evaluar el empaquetado mediante MSIX.
+- [ ] Evaluar las limitaciones de seguridad y permisos de cada formato.
+
+### 9.3. Politica de almacenamiento y migracion
+
+Edunex debe concentrar sus archivos propios en ubicaciones
+controladas, sin comprometer la seguridad del sistema.
+
+Las dependencias compartidas de Windows, los servicios,
+las reglas de firewall y los mecanismos de proteccion
+del sistema operativo pueden requerir ubicaciones externas.
+
+La migracion entre unidades debe requerir autorizacion
+administrativa, detener las sesiones activas, verificar
+la integridad y los permisos, conservar la identidad
+de instalacion y permitir la recuperacion ante fallos.
+
+No se eliminara la instalacion anterior hasta verificar
+el funcionamiento correcto de la nueva ubicacion.

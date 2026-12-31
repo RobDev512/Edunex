@@ -28,6 +28,9 @@
 - Cuadrícula y lista de equipos.
 - Panel lateral contraíble.
 - Menús, animaciones y diseño adaptable.
+- Indicador real de disponibilidad del almacenamiento.
+- Control de selección de textos para una experiencia de escritorio.
+- Conservación de la selección en campos editables.
 
 ### Núcleo
 
@@ -40,11 +43,32 @@
 - Validación de credenciales.
 - Persistencia de perfiles locales.
 
+### Integracion del almacenamiento
+
+- Integración de edunex-core con Tauri.
+- Base de datos SQLite persistente para desarrollo.
+- Gestión centralizada de la conexión mediante Mutex.
+- Comando de consulta del estado del almacenamiento.
+- Capa de servicios tipada en TypeScript.
+- Hook de React para gestionar el estado del almacenamiento.
+- Separación del almacenamiento experimental y de producción.
+- Bloqueo de la inicialización de producción hasta disponer de almacenamiento protegido.
+
 ### Calidad
 
-- Dieciocho pruebas automatizadas superadas localmente.
+- Veintiuna pruebas automatizadas superadas localmente.
+- Validación de compilación y Clippy en desarrollo y release.
+- Validación visual de la integración React-Rust.
 - Verificación mediante Rustfmt y Clippy.
 - Script de comprobación general.
 - Configuración inicial de integración continua.
+
+### Planificacion futura
+
+- Instalación personalizada en unidades compatibles.
+- Centralización segura de los archivos propios.
+- Migración autorizada entre unidades con recuperación ante fallos.
+- Evaluación futura de distribuciones portable y MSIX.
+- Edunex Remote como aplicación móvil complementaria posterior a 1.0.0.
 
 La versión 0.1.0 todavía no ha sido publicada.
