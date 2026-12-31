@@ -1,0 +1,20 @@
+[package]
+name = "edunex"
+version = "0.1.0"
+description = "Open-source classroom management application"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "edunex_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

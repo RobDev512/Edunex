@@ -1,0 +1,74 @@
+# Rust build artifacts
+target/
+**/target/
+**/*.rs.bk
+
+# JavaScript and TypeScript
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Obsolete nested workspace lockfile
+/apps/edunex/src-tauri/Cargo.lock
+
+# Generated Tauri schemas
+/apps/edunex/src-tauri/gen/schemas/
+
+# Build and installer artifacts
+*.exe
+*.msi
+*.pdb
+*.dll
+*.lib
+*.obj
+*.dmp
+
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Credentials and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+secrets/
+credentials/
+
+# Local runtime data
+logs/
+*.log
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.old
+*.swp
+*.swo
+/backups/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE local state
+.idea/
+.vs/
+*.user
+*.suo

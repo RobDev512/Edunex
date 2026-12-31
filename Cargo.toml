@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+
+members = [
+    "apps/edunex/src-tauri",
+    "crates/edunex-core",
+    "crates/edunex-network",
+    "crates/edunex-protocol",
+    "crates/edunex-security",
+    "crates/edunex-capture",
+]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
