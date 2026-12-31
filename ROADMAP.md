@@ -75,14 +75,14 @@ duraciones fijas asignadas a cada etapa.
 ### Etapa 04 — Inicialización del desarrollo
 
 - [x] Inicializar Git.
-- [ ] Configurar el repositorio de GitHub.
+- [x] Configurar el repositorio de GitHub.
 - [x] Configurar el workspace de Cargo.
 - [x] Inicializar la aplicación unificada Edunex.
 - [ ] Implementar la estructura de modos de funcionamiento.
 - [x] Inicializar los crates compartidos.
 - [x] Configurar herramientas de calidad de código.
 - [x] Configurar pruebas automatizadas.
-- [ ] Configurar integración continua.
+- [x] Configurar integración continua.
 - [x] Validar la compilación de Edunex.
 
 ### Etapa 05 — Núcleo de comunicación
