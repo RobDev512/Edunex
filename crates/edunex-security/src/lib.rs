@@ -164,3 +164,6 @@ mod tests {
         assert!(!verify_password("", &hash).unwrap());
     }
 }
+
+#[cfg(windows)]
+pub mod windows_protection;
