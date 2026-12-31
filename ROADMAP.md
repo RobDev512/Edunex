@@ -4,7 +4,7 @@
 
 ## 1. Planificación general
 
-- Estado: Predevelopment.
+- Estado: Desarrollo activo (fundamentos implementados).
 - Fecha de inicio: 30 de diciembre de 2026.
 - Primera entrega objetivo: 6 de enero de 2027.
 - Fecha límite de referencia: 11 de enero de 2027.
@@ -71,6 +71,19 @@ duraciones fijas asignadas a cada etapa.
 - [ ] Diseñar los flujos de conexión y emparejamiento.
 - [ ] Diseñar estados, alertas y mensajes.
 - [x] Revisar los prototipos de interfaces.
+- [x] Implementar la interfaz preliminar de bienvenida.
+- [x] Implementar las interfaces preliminares de ambos modos.
+- [x] Implementar el panel docente con datos simulados.
+- [x] Implementar los temas claro, oscuro y automatico.
+- [x] Implementar menus y panel lateral contraible.
+- [x] Incorporar animaciones iniciales y movimiento reducido.
+- [ ] Implementar la barra de titulo personalizada.
+- [ ] Preservar las funciones nativas de ventanas de Windows.
+- [ ] Implementar la persistencia de preferencias visuales.
+- [ ] Completar las animaciones y transiciones.
+- [ ] Completar los flujos visuales de autenticacion.
+- [ ] Completar el diseno definitivo de menus y herramientas.
+- [ ] Validar accesibilidad, escalado DPI y multiples monitores.
 
 ### Etapa 04 — Inicialización del desarrollo
 
@@ -84,6 +97,30 @@ duraciones fijas asignadas a cada etapa.
 - [x] Configurar pruebas automatizadas.
 - [x] Configurar integración continua.
 - [x] Validar la compilación de Edunex.
+- [x] Implementar el nucleo de almacenamiento SQLite.
+- [x] Implementar el sistema inicial de migraciones.
+- [x] Implementar el almacenamiento seguro de contrasenas.
+- [x] Implementar la creacion inicial de cuentas en el backend.
+- [x] Implementar la verificacion local de credenciales.
+- [x] Validar la persistencia de cuentas.
+- [x] Validar las pruebas iniciales de seguridad y almacenamiento.
+- [ ] Integrar SQLite con el backend de Tauri.
+- [ ] Proteger los archivos de configuracion y almacenamiento.
+- [ ] Implementar la configuracion inicial autorizada.
+- [ ] Implementar el registro inicial del docente.
+- [ ] Implementar el inicio de sesion.
+- [ ] Implementar sesiones autenticadas y revocables.
+- [ ] Implementar la persistencia configurable de sesiones.
+- [ ] Proteger los secretos locales mediante mecanismos del sistema operativo.
+- [ ] Implementar el selector de cuentas recordadas.
+- [ ] Implementar la administracion de cuentas docentes.
+- [ ] Implementar el cierre de sesion y olvido de cuentas.
+- [ ] Implementar la eliminacion autorizada de cuentas.
+- [ ] Implementar la limitacion de intentos de autenticacion.
+- [ ] Implementar la autorizacion de operaciones en el backend.
+- [ ] Proteger el cambio entre los modos docente y estudiante.
+- [ ] Implementar la recuperacion administrativa autorizada.
+- [ ] Validar los flujos completos de autenticacion y permisos.
 
 ### Etapa 05 — Núcleo de comunicación
 
@@ -95,6 +132,15 @@ duraciones fijas asignadas a cada etapa.
 - [ ] Implementar la detección de disponibilidad.
 - [ ] Implementar la reconexión automática.
 - [ ] Validar la comunicación entre varios equipos.
+- [ ] Implementar la persistencia de identidad de instalaciones.
+- [ ] Implementar la gestion de dispositivos autorizados.
+- [ ] Implementar la persistencia de certificados y confianza.
+- [ ] Implementar la revocacion de dispositivos vinculados.
+- [ ] Implementar la validacion y versionado del protocolo.
+- [ ] Implementar limites y validacion de mensajes.
+- [ ] Implementar la recuperacion ante cambios reales de IP.
+- [ ] Validar el rechazo de conexiones no autorizadas.
+- [ ] Validar el descubrimiento en redes representativas del aula.
 
 ### Etapa 06 — Producto mínimo viable
 
@@ -108,6 +154,15 @@ duraciones fijas asignadas a cada etapa.
 - [ ] Implementar indicadores visibles de supervisión.
 - [ ] Implementar la gestión básica de aulas.
 - [ ] Validar el MVP en una red local.
+- [ ] Sustituir los datos simulados por dispositivos reales.
+- [ ] Integrar los eventos de conexion con la interfaz docente.
+- [ ] Integrar los estados reales con la interfaz estudiante.
+- [ ] Implementar la captura autorizada de pantallas.
+- [ ] Implementar la seleccion de equipos individuales y multiples.
+- [ ] Implementar la gestion persistente de aulas y dispositivos.
+- [ ] Implementar el inicio y fin de supervision autorizada.
+- [ ] Implementar la recuperacion segura del bloqueo ante desconexiones.
+- [ ] Validar el funcionamiento completo de los modos.
 
 ### Etapa 07 — Funcionalidades avanzadas
 
@@ -120,6 +175,19 @@ duraciones fijas asignadas a cada etapa.
 - [ ] Evaluar la administración de aplicaciones.
 - [ ] Evaluar las restricciones de navegación.
 - [ ] Evaluar herramientas adicionales de aula.
+- [ ] Implementar la configuracion de calidad de imagen.
+- [ ] Implementar la configuracion de frecuencia de cuadros.
+- [ ] Implementar el modo de pantalla completa.
+- [ ] Implementar el soporte de multiples monitores.
+- [ ] Evaluar y validar la transmision a 60 FPS.
+- [ ] Evaluar frecuencias de 90, 120 y 144 FPS.
+- [ ] Implementar indicadores de rendimiento de transmision.
+- [ ] Implementar las funciones de administracion de aplicaciones aprobadas.
+- [ ] Implementar las restricciones de navegacion aprobadas.
+- [ ] Implementar encuestas y cuestionarios.
+- [ ] Implementar inventario de hardware y software.
+- [ ] Implementar reportes avanzados.
+- [ ] Implementar la administracion de multiples aulas.
 
 ### Etapa 08 — Validación y optimización
 
@@ -134,6 +202,17 @@ duraciones fijas asignadas a cada etapa.
 - [ ] Realizar pruebas piloto autorizadas.
 - [ ] Recopilar retroalimentación.
 - [ ] Corregir los problemas identificados.
+- [ ] Medir el consumo de GPU.
+- [ ] Evaluar la latencia de transmision.
+- [ ] Evaluar la estabilidad durante sesiones prolongadas.
+- [ ] Validar la supervision simultanea de hasta 30 equipos.
+- [ ] Evaluar equipos con recursos limitados.
+- [ ] Validar los permisos de todas las operaciones sensibles.
+- [ ] Validar la privacidad y visibilidad de la supervision.
+- [ ] Validar la recuperacion ante errores y cierres inesperados.
+- [ ] Validar la compatibilidad con las versiones objetivo de Windows.
+- [ ] Completar las pruebas de regresion.
+- [ ] Completar la revision de seguridad previa al lanzamiento.
 
 ### Etapa 09 — Distribución y lanzamiento
 
@@ -146,6 +225,36 @@ duraciones fijas asignadas a cada etapa.
 - [ ] Resolver errores previos al lanzamiento.
 - [ ] Publicar la primera versión utilizable.
 - [ ] Publicar la primera versión estable.
+- [ ] Validar instalaciones limpias y desinstalaciones.
+- [ ] Validar la actualizacion de instalaciones existentes.
+- [ ] Implementar la configuracion protegida durante la instalacion.
+- [ ] Documentar los requisitos de red y firewall.
+- [ ] Preparar las notas de lanzamiento.
+- [ ] Publicar comprobaciones de integridad de instaladores.
+- [ ] Implementar un mecanismo seguro de actualizaciones.
+- [ ] Integrar el actualizador oficial de Tauri.
+- [ ] Configurar GitHub Releases como fuente de actualizaciones.
+- [ ] Implementar la comparacion semantica de versiones.
+- [ ] Implementar la busqueda manual de actualizaciones.
+- [ ] Implementar la busqueda automatica configurable.
+- [ ] Implementar las notificaciones de nuevas versiones.
+- [ ] Mostrar las notas de lanzamiento.
+- [ ] Implementar la descarga integrada con indicador de progreso.
+- [ ] Configurar la firma criptografica de actualizaciones.
+- [ ] Proteger las claves privadas de firma.
+- [ ] Validar la autenticidad de los paquetes descargados.
+- [ ] Implementar la instalacion integrada de actualizaciones.
+- [ ] Implementar el reinicio controlado de Edunex.
+- [ ] Conservar cuentas, preferencias y dispositivos vinculados.
+- [ ] Implementar canales de actualizacion estable y beta.
+- [ ] Implementar permisos administrativos de actualizacion.
+- [ ] Evitar actualizaciones durante sesiones activas del aula.
+- [ ] Validar errores de descarga e instalacion.
+- [ ] Validar la compatibilidad entre versiones del protocolo.
+- [ ] Validar actualizaciones entre versiones instaladas.
+- [ ] Automatizar la publicacion de paquetes y metadatos de actualizacion.
+- [ ] Crear la pagina web oficial de Edunex.
+- [ ] Integrar Edunex con el HUB personal del desarrollador.
 
 ### Etapa 10 — Evolución y mantenimiento
 
@@ -155,6 +264,9 @@ duraciones fijas asignadas a cada etapa.
 - [ ] Incorporar nuevas funcionalidades.
 - [ ] Evaluar la compatibilidad multiplataforma.
 - [ ] Gestionar contribuciones de la comunidad.
+- [ ] Mantener la documentacion tecnica y de usuario.
+- [ ] Gestionar vulnerabilidades y dependencias.
+- [ ] Evaluar nuevas necesidades de los docentes.
 
 ## 3. Bloques de desarrollo
 
@@ -215,8 +327,25 @@ transversales durante todo el desarrollo.
 - Inventario de hardware y software.
 - Reportes avanzados.
 - Administración de múltiples aulas.
-- Actualizaciones automáticas.
+- Actualizacion centralizada de equipos del aula.
 - Compatibilidad con otros sistemas operativos.
+
+### Requisitos obligatorios para Edunex 1.0.0
+
+- Sistema integrado de actualizaciones mediante GitHub Releases.
+- Busqueda manual y automatica configurable.
+- Descarga, verificacion criptografica e instalacion integrada.
+- Conservacion de cuentas, configuraciones y dispositivos.
+- Canales estable y beta.
+- Control administrativo de actualizaciones.
+- Proteccion de sesiones activas del aula.
+
+El sistema de actualizaciones debe estar implementado,
+integrado y validado antes del lanzamiento estable.
+
+La actualizacion centralizada de equipos del aula
+se contempla como una incorporacion posterior.
+
 
 ## 5. Hitos de versionado
 
@@ -283,3 +412,121 @@ Margen de estabilización y ampliación.
 
 Este roadmap es un documento vivo y se actualizará
 conforme avance el desarrollo de Edunex.
+
+## 8. Estado real del desarrollo
+
+### Punto de control: 31 de diciembre de 2026
+
+- Version tecnica actual: 0.1.0 en desarrollo.
+- Hito Connectivity: todavia no alcanzado.
+- Primera version operativa: pendiente.
+- Version estable 1.0.0: pendiente.
+
+### Indicadores de progreso
+
+| Indicador | Avance |
+| --- | ---: |
+| Roadmap original antes de su ampliacion | 49/106 (46.23%) |
+| MVP funcional estimado | 30% |
+| Version escolar completa estimada | 25% |
+| Edunex 1.0.0 estimado | 20% |
+
+Los porcentajes funcionales son estimaciones tecnicas.
+No representan una medicion exacta del esfuerzo restante.
+
+La ampliacion del roadmap modifica el numero total de tareas,
+pero no implica una perdida del trabajo realizado.
+
+### Estados de implementacion
+
+- Pendiente: sin implementacion.
+- En desarrollo: implementacion iniciada.
+- Prototipado: viabilidad demostrada de forma aislada.
+- Integrado: incorporado a la aplicacion principal.
+- En validacion: pendiente de pruebas suficientes.
+- Completado: implementado, integrado y validado
+  conforme a los criterios aplicables.
+
+Una prueba de concepto no equivale a una funcionalidad
+operativa de la aplicacion principal.
+
+### Estado de los prototipos tecnicos
+
+| Prototipo | Estado |
+| --- | --- |
+| POC-01 - Aplicacion de escritorio | Validado |
+| POC-02 - Comunicacion TCP | Validado de forma aislada |
+| POC-03 - Descubrimiento mDNS | Validado de forma aislada |
+| POC-04 - Autenticacion mutua TLS | Validado de forma aislada |
+| POC-05 - Captura de pantalla | Validado de forma aislada |
+| POC-06 - Compresion y transmision | Validado de forma aislada |
+| POC-07 - Reconexion segura | Validado de forma aislada |
+
+La comunicacion entre computadoras independientes,
+los cambios reales de IP y la supervision simultanea
+continuan pendientes de validacion.
+
+### Estado de los componentes
+
+| Componente | Avance estimado |
+| --- | ---: |
+| Planificacion e investigacion | 100% |
+| Identidad visual | 100% |
+| Arquitectura | 90% |
+| Infraestructura de desarrollo | 95% |
+| Interfaz grafica | 65% |
+| Almacenamiento | 30% |
+| Seguridad y autenticacion | 25% |
+| Comunicacion LAN | 15% |
+| Captura y transmision | 15% |
+| Administracion del aula | 5% |
+| Mensajeria | 0% |
+| Control remoto | 0% |
+| Demostracion del docente | 0% |
+| Transferencia de archivos | 0% |
+| Restricciones de aplicaciones y navegacion | 0% |
+| Optimizacion integral | 0% |
+| Pruebas en entornos reales | 0% |
+| Instalador y distribucion | 0% |
+| Sistema de actualizaciones | 0% |
+
+### Evidencias disponibles
+
+- Siete prototipos tecnicos documentados.
+- Dieciocho pruebas automatizadas aprobadas.
+- Compilacion de Rust, React y TypeScript validada.
+- Analisis estatico mediante Clippy.
+- Repositorio publico e integracion continua operativos.
+- Primer respaldo tecnico y documentacion de continuidad.
+
+### Orden inmediato de desarrollo
+
+1. Autenticacion y proteccion de modos.
+2. Identidad persistente de instalaciones.
+3. Descubrimiento automatico en LAN.
+4. Emparejamiento y comunicacion segura.
+5. Supervision real de pantallas.
+6. Herramientas basicas del aula.
+7. Pruebas fisicas y distribucion.
+8. Funcionalidades avanzadas y optimizacion.
+
+### Actualizacion de indicadores
+
+Al finalizar cada bloque funcional se debera:
+
+- Revisar las tareas completadas.
+- Registrar las pruebas y evidencias disponibles.
+- Actualizar el estado de los componentes afectados.
+- Reevaluar el progreso funcional estimado.
+- Actualizar CHANGELOG.md cuando corresponda.
+- Registrar los cambios mediante Git.
+
+La seguridad y la validacion tienen prioridad sobre
+el cumplimiento de una fecha o porcentaje estimado.
+
+### Checklist maestro ampliado
+
+- Tareas completadas: 62
+- Tareas pendientes: 156
+- Tareas totales: 218
+- Cumplimiento del checklist: 28.44%
