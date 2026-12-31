@@ -72,3 +72,15 @@
 - Edunex Remote como aplicación móvil complementaria prevista para la versión 1.1.0.
 
 La versión 0.1.0 todavía no ha sido publicada.
+
+## Windows installation security foundation
+
+### Windows installation security foundation
+
+- Added administrator-authorized laboratory provisioning.
+- Added native Windows security descriptor and ACL validation.
+- Added protected handle-based configuration loading.
+- Added structural installation path and NTFS volume checks.
+- Validated 32 automated security tests and 5 laboratory tests.
+- Documented remaining production security requirements.
+- Preserved independent development profiles.

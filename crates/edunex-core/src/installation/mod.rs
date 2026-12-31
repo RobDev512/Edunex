@@ -20,3 +20,6 @@ pub use repository::{ConfigurationError, ConfigurationRepository};
 mod authentication;
 
 pub use authentication::{AuthenticationError, AuthenticationService};
+
+#[cfg(windows)]
+pub mod windows_security;
