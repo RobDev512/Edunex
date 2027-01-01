@@ -52,3 +52,9 @@ pub mod classroom_connection;
 pub use classroom_connection::{
     EnrolledListener, connect_enrolled, reconnect_enrolled, retry_delay, trusted_addresses,
 };
+
+pub mod session_manager;
+pub use session_manager::{ConnectionStatus, SessionManager};
+
+pub mod session_worker;
+pub use session_worker::SessionWorker;

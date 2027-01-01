@@ -17,7 +17,79 @@ pub const TRUST_FILENAME: &str = "trust.dpapi";
 
 const FORMAT_HEADER: &[u8] = b"Edunex.TrustRegistry.v1\0";
 
-pub const MAX_TRUST_BYTES: usize = MAX_SECRET_BYTES - FORMAT_HEADER.len();
+pub const MAX_TRUST_BYTES: usize = crate::MAX_TRUST_STORE_BYTES;
+const CHUNK_MAGIC: &[u8] = b"EDUTRUST2";
+const CHUNK_SIZE: usize = MAX_SECRET_BYTES - 24;
+const MAX_CHUNKS: usize = MAX_TRUST_BYTES.div_ceil(CHUNK_SIZE);
+const MAX_FILE_BYTES: usize = CHUNK_MAGIC.len() + 20 + MAX_CHUNKS * (4 + MAX_PROTECTED_BYTES);
+
+fn encode_snapshot(payload: &[u8]) -> io::Result<Vec<u8>> {
+    let id = uuid::Uuid::new_v4();
+    let count = payload.len().div_ceil(CHUNK_SIZE) as u32;
+    let mut output = CHUNK_MAGIC.to_vec();
+    output.extend_from_slice(id.as_bytes());
+    output.extend_from_slice(&count.to_be_bytes());
+    for (index, chunk) in payload.chunks(CHUNK_SIZE).enumerate() {
+        let mut secret = Zeroizing::new(Vec::new());
+        secret.extend_from_slice(id.as_bytes());
+        secret.extend_from_slice(&count.to_be_bytes());
+        secret.extend_from_slice(&(index as u32).to_be_bytes());
+        secret.extend_from_slice(chunk);
+        let encrypted = protect_secret(&secret)?;
+        output.extend_from_slice(&(encrypted.len() as u32).to_be_bytes());
+        output.extend_from_slice(&encrypted);
+    }
+    Ok(output)
+}
+
+fn decode_snapshot(bytes: &[u8]) -> io::Result<Vec<u8>> {
+    let Some(body) = bytes.strip_prefix(CHUNK_MAGIC) else {
+        let secret = unprotect_secret(bytes)?;
+        return secret
+            .strip_prefix(FORMAT_HEADER)
+            .map(<[u8]>::to_vec)
+            .ok_or_else(|| invalid_data("Unsupported trust format"));
+    };
+    let mut reader = io::Cursor::new(body);
+    let mut id = [0; 16];
+    let mut number = [0; 4];
+    reader.read_exact(&mut id)?;
+    reader.read_exact(&mut number)?;
+    let count = u32::from_be_bytes(number);
+    if count == 0 || count as usize > MAX_CHUNKS {
+        return Err(invalid_data("Invalid chunk count"));
+    }
+    let mut output = Vec::new();
+    for index in 0..count {
+        reader.read_exact(&mut number)?;
+        let length = u32::from_be_bytes(number) as usize;
+        if length == 0 || length > MAX_PROTECTED_BYTES {
+            return Err(invalid_data("Invalid chunk length"));
+        }
+        let mut encrypted = vec![0; length];
+        reader.read_exact(&mut encrypted)?;
+        let secret = unprotect_secret(&encrypted)?;
+        if secret.len() <= 24
+            || secret[..16] != id
+            || secret[16..20] != count.to_be_bytes()
+            || secret[20..24] != index.to_be_bytes()
+        {
+            return Err(invalid_data("Invalid chunk identity"));
+        }
+        let chunk = &secret[24..];
+        if chunk.len() > CHUNK_SIZE
+            || (index + 1 < count && chunk.len() != CHUNK_SIZE)
+            || output.len() + chunk.len() > MAX_TRUST_BYTES
+        {
+            return Err(invalid_data("Invalid snapshot size"));
+        }
+        output.extend_from_slice(chunk);
+    }
+    if reader.position() != body.len() as u64 {
+        return Err(invalid_data("Trailing snapshot bytes"));
+    }
+    Ok(output)
+}
 
 fn invalid_data(message: &'static str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, message)
@@ -75,12 +147,7 @@ impl TrustStore {
         self.validate_directory()?;
         Self::validate_payload(payload)?;
 
-        let mut secret = Zeroizing::new(Vec::with_capacity(FORMAT_HEADER.len() + payload.len()));
-
-        secret.extend_from_slice(FORMAT_HEADER);
-        secret.extend_from_slice(payload);
-
-        let protected = protect_secret(&secret)?;
+        let protected = encode_snapshot(payload)?;
 
         let mut temporary = NamedTempFile::new_in(&self.directory)?;
 
@@ -144,28 +211,22 @@ impl TrustStore {
             return Err(invalid_data("Invalid trust repository file"));
         }
 
-        if metadata.len() > MAX_PROTECTED_BYTES as u64 {
+        if metadata.len() > MAX_FILE_BYTES as u64 {
             return Err(invalid_data("Protected trust snapshot is too large"));
         }
 
         let mut protected = Vec::new();
 
-        file.take(MAX_PROTECTED_BYTES as u64 + 1)
+        file.take(MAX_FILE_BYTES as u64 + 1)
             .read_to_end(&mut protected)?;
 
-        if protected.len() > MAX_PROTECTED_BYTES {
+        if protected.len() > MAX_FILE_BYTES {
             return Err(invalid_data("Protected trust snapshot is too large"));
         }
 
-        let secret = unprotect_secret(&protected)?;
-
-        let payload = secret
-            .strip_prefix(FORMAT_HEADER)
-            .ok_or_else(|| invalid_data("Unsupported trust format"))?;
-
-        Self::validate_payload(payload)?;
-
-        Ok(Some(payload.to_vec()))
+        let payload = decode_snapshot(&protected)?;
+        Self::validate_payload(&payload)?;
+        Ok(Some(payload))
     }
 }
 
@@ -315,7 +376,7 @@ mod tests {
         let directory = tempfile::tempdir().unwrap();
         let store = TrustStore::new(directory.path());
 
-        fs::write(store.path(), vec![0; MAX_PROTECTED_BYTES + 1]).unwrap();
+        fs::write(store.path(), vec![0; MAX_FILE_BYTES + 1]).unwrap();
 
         assert!(store.load().is_err());
     }
@@ -334,5 +395,33 @@ mod tests {
         let store = TrustStore::new(directory.path().join("missing"));
 
         assert!(store.load().is_err());
+    }
+}
+
+#[cfg(test)]
+mod chunk_tests {
+    use super::*;
+    #[test]
+    fn large_snapshot_round_trip() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = TrustStore::new(dir.path());
+        let bytes = serde_json::to_vec(&serde_json::json!({"data": "x".repeat(200_000)})).unwrap();
+        store.create(&bytes).unwrap();
+        assert_eq!(store.load().unwrap().unwrap(), bytes);
+    }
+    #[test]
+    fn truncated_chunk_snapshot_rejected() {
+        let mut bytes = encode_snapshot(&vec![1; CHUNK_SIZE + 1]).unwrap();
+        bytes.pop();
+        assert!(decode_snapshot(&bytes).is_err());
+    }
+    #[test]
+    fn legacy_snapshot_supported() {
+        let mut bytes = FORMAT_HEADER.to_vec();
+        bytes.extend_from_slice(b"{}");
+        assert_eq!(
+            decode_snapshot(&protect_secret(&bytes).unwrap()).unwrap(),
+            b"{}"
+        );
     }
 }

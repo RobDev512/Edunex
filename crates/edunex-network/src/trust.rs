@@ -143,6 +143,10 @@ impl TrustRegistry {
         Ok(())
     }
 
+    pub fn devices(&self) -> impl Iterator<Item = &TrustedDevice> {
+        self.devices.values()
+    }
+
     pub fn get(&self, installation_id: Uuid) -> Option<&TrustedDevice> {
         self.devices.get(&installation_id)
     }
