@@ -1,7 +1,8 @@
+import Presence from "./Presence";
 import { EyeOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
-  Monitor, ShieldCheck, WifiOff, Settings2,
+  Monitor, WifiOff, Settings2,
 } from "lucide-react";
 
 import { invoke } from "@tauri-apps/api/core";
@@ -131,20 +132,14 @@ function App() {
               </div>
             </div>
 
-            <div className="student-status">
-              <ShieldCheck size={24} />
-              <div>
-                <strong>Vinculación pendiente</strong>
-                <p>El equipo aún no está autorizado en un aula.</p>
-              </div>
-            </div>
+            <Presence />
 
 
           </div>
         </section>
 
         <footer className="statusbar">
-          <span>Vista previa · Sin conexión real</span>
+          <span>Laboratorio · Sin supervisión</span>
           <span className="toolbar-spacer" />
           <span>Edunex 0.1.0</span>
         </footer>

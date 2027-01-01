@@ -911,11 +911,15 @@ name = "edunex"
 version = "0.1.0"
 dependencies = [
  "edunex-core",
+ "edunex-network",
+ "edunex-protocol",
+ "mdns-sd",
  "serde",
  "serde_json",
  "tauri",
  "tauri-build",
  "tauri-plugin-opener",
+ "uuid",
 ]
 
 [[package]]

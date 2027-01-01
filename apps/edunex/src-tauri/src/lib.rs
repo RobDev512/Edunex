@@ -1,4 +1,5 @@
 mod access;
+mod classroom;
 mod storage;
 
 use storage::{StorageState, StorageStatus};
@@ -31,12 +32,16 @@ pub fn run() {
             let storage = initialize_storage().map_err(std::io::Error::other)?;
 
             app.manage(storage);
+            app.manage(classroom::Room::default());
             app.manage(access::AccessState::initialize());
 
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             storage_status,
+            classroom::presence,
+            classroom::roster,
+            classroom::revoke_peer,
             access::access_status,
             access::register_teacher,
             access::login_teacher,

@@ -1,5 +1,6 @@
+import { invoke } from "@tauri-apps/api/core";
 import DesktopMenu from "./DesktopMenu";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Eye, LockKeyhole, MessageSquare, Presentation,
   Settings, PanelLeftClose, PanelLeftOpen, MonitorOff,
@@ -10,21 +11,11 @@ import {
 import "./App.css";
 
 type Device = {
-  id: number;
+  id: string;
   name: string;
   group: string;
   online: boolean;
 };
-
-const devices: Device[] = Array.from(
-  { length: 12 },
-  (_, index) => ({
-    id: index + 1,
-    name: `PC-${String(index + 1).padStart(2, "0")}`,
-    group: index < 6 ? "Grupo A" : "Grupo B",
-    online: index !== 5 && index !== 11,
-  }),
-);
 
 const actions = [
   { icon: LockKeyhole, label: "Bloquear" },
@@ -39,25 +30,59 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"grid" | "list">("grid");
 
-  const [selected, setSelected] = useState<number[]>([]);
+  const [selected, setSelected] = useState<string[]>([]);
   const [preview, setPreview] = useState<Device | null>(null);
   const [about, setAbout] = useState(false);
+
+  const [devices, setDevices] = useState<Device[]>([]);
+  const [notice, setNotice] = useState("Buscando equipos…");
+  const [issue, setIssue] = useState("");
+  useEffect(() => {
+    let live = true;
+    let timer: number | undefined;
+    async function refresh() {
+      try {
+        const rows = await invoke<Device[]>("roster");
+        if (!live) return;
+        setDevices(rows);
+        setSelected(ids => ids.filter(id => rows.some(row => row.id === id)));
+        setPreview(old => rows.find(row => row.id === old?.id) ?? null);
+        setNotice("Red local · " + new Date().toLocaleTimeString());
+      } catch (error) {
+        if (!live) return;
+        setDevices([]);
+        setSelected([]);
+        setPreview(null);
+        setNotice(String(error));
+      }
+      if (live) timer = window.setTimeout(refresh, 3200);
+    }
+    void refresh();
+    return () => { live = false; window.clearTimeout(timer); };
+  }, []);
+  async function revoke(id: string) {
+    try {
+      await invoke("revoke_peer", { id });
+      setPreview(null);
+      setIssue("");
+    } catch (e) { setIssue(String(e)); }
+  }
 
   const filtered = useMemo(
     () => devices.filter(device =>
       (group === "Todos" || device.group === group) &&
       (status === "Todos" ||
-        device.online === (status === "En línea")) &&
+        (device.group === "Vinculados" && device.online === (status === "En línea"))) &&
       device.name.toLowerCase().includes(query.toLowerCase())
     ),
-    [group, status, query],
+    [devices, group, status, query],
   );
 
   const activeDevice = devices.find(
     device => selected.length === 1 && device.id === selected[0]
   );
 
-  function toggleSelection(id: number) {
+  function toggleSelection(id: string) {
     setSelected(previous =>
       previous.includes(id)
         ? previous.filter(value => value !== id)
@@ -74,25 +99,11 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
 
   function renderScreen(device: Device) {
     return (
-      <div className={`device-screen screen-${device.id % 3}`}>
-        {device.online ? (
-          <div className="simulated-window">
-            <div className="simulated-title">
-              <span /><span /><span />
-            </div>
-            <div className="simulated-content">
-              <div className="simulated-sidebar" />
-              <div className="simulated-lines">
-                <div /><div /><div /><div /><div />
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="offline-screen">
-            <MonitorOff size={28} />
-            <span>Sin conexión</span>
-          </div>
-        )}
+      <div className="device-screen screen-0">
+        <div className="offline-screen">
+          {device.online ? <Monitor size={28} /> : <MonitorOff size={28} />}
+          <span>{device.online ? "En línea" : device.group === "Vinculados" ? "Sin conexión" : "Anuncio local"}</span>
+        </div>
       </div>
     );
   }
@@ -102,7 +113,7 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
       <header className="brandbar">
         
         <span className="brand-context">Aula de informática</span>
-        <span className="demo-tag">Vista previa · Docente</span>
+        <span className="demo-tag">Laboratorio · Docente</span>
       </header>
 
       <DesktopMenu menus={[
@@ -184,11 +195,11 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
       <section className="toolbar">
         <button
           className="tool"
-          disabled={!activeDevice?.online}
+          disabled={!activeDevice}
           onClick={() => activeDevice && setPreview(activeDevice)}
         >
           <Eye size={22} />
-          <span>Ver pantalla</span>
+          <span>Detalles</span>
         </button>
 
         <div className="tool-divider" />
@@ -235,7 +246,7 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
             <>
               <div className="section-label">Grupos</div>
 
-              {["Todos", "Grupo A", "Grupo B"].map(value => (
+              {["Todos", "Vinculados", "Sin verificar"].map(value => (
                 <button
                   key={value}
                   className={`side-button ${group === value ? "active" : ""}`}
@@ -244,7 +255,7 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
                   {value === "Todos" ? <Users size={17} /> : <Folder size={17} />}
                   <span>{value}</span>
                   <small>
-                    {value === "Todos" ? devices.length : 6}
+                    {value === "Todos" ? devices.length : devices.filter(d => d.group === value).length}
                   </small>
                 </button>
               ))}
@@ -278,7 +289,7 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
                 <Users size={20} />
               </button>
 
-              {["Grupo A", "Grupo B"].map(value => (
+              {["Vinculados", "Sin verificar"].map(value => (
                 <button
                   key={value}
                   className={`icon-button ${group === value ? "active" : ""}`}
@@ -288,7 +299,7 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
                 >
                   <Folder size={17} />
                   <span className="collapsed-group-label">
-                    {value.slice(-1)}
+                    {value[0]}
                   </span>
                 </button>
               ))}
@@ -300,7 +311,7 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
           <div className="content-heading">
             <div>
               <h1>Equipos del aula</h1>
-              <p>10 conectados de 12 equipos · Datos simulados</p>
+              <p>{devices.filter(d => d.online).length} en línea · {devices.length} registros</p>
             </div>
 
             <div className="view-controls">
@@ -344,7 +355,7 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
                 key={device.id}
                 aria-pressed={selected.includes(device.id)}
                 onClick={() => toggleSelection(device.id)}
-                onDoubleClick={() => device.online && setPreview(device)}
+                onDoubleClick={() => setPreview(device)}
               >
                 {renderScreen(device)}
                 <div className="device-info">
@@ -368,7 +379,7 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
 
       <footer className="statusbar">
         <Wifi size={15} />
-        <span>Modo de demostración · Sin conexión real</span>
+        <span>{notice}</span>
         <span className="toolbar-spacer" />
         <span>{selected.length} seleccionados</span>
         <span>Edunex 0.1.0</span>
@@ -399,7 +410,12 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
             {preview ? (
               <>
                 {renderScreen(preview)}
-                <p>Vista individual simulada. No se está capturando una pantalla real.</p>
+                <p>{preview.group} · {preview.id}</p>
+                {preview.group === "Vinculados" && <details><summary>Revocar vínculo</summary>
+                  <button className="secondary-button" onClick={() => void revoke(preview.id)}>Confirmar revocación</button>
+                </details>}
+                {issue && <p role="alert">{issue}</p>}
+                <p>Sin captura de pantalla.</p>
               </>
             ) : (
               <div className="about">

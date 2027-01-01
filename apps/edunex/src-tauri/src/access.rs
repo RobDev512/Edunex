@@ -5,8 +5,8 @@ use std::sync::Mutex;
 use tauri::State;
 
 pub struct AccessState {
-    role: InstallationState,
-    auth: Mutex<AuthenticationService>,
+    pub(crate) role: InstallationState,
+    pub(crate) auth: Mutex<AuthenticationService>,
 }
 impl AccessState {
     pub fn initialize() -> Self {
@@ -97,11 +97,15 @@ pub fn login_teacher(
     Ok(())
 }
 #[tauri::command]
-pub fn logout_teacher(access: State<'_, AccessState>) -> Result<(), String> {
+pub fn logout_teacher(
+    room: State<'_, crate::classroom::Room>,
+    access: State<'_, AccessState>,
+) -> Result<(), String> {
     access
         .auth
         .lock()
         .map_err(|_| "Acceso no disponible")?
         .logout();
+    room.clear()?;
     Ok(())
 }
