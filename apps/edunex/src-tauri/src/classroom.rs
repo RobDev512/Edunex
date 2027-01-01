@@ -77,6 +77,8 @@ pub fn presence(
             .0
             .register(info)
             .map_err(|_| "Error al anunciar presencia")?;
+        #[cfg(all(windows, debug_assertions))]
+        lab::publish(&id)?;
         *current = Some(beacon);
     }
     Ok(current
@@ -141,6 +143,9 @@ fn scan() -> Result<Vec<Row>, String> {
 #[cfg(all(windows, debug_assertions))]
 fn provisioned() -> Result<Option<SessionWorker>, String> {
     use edunex_network::{CredentialStore, PersistentTrust, SessionManager};
+    if let Some(worker) = lab::worker()? {
+        return Ok(Some(worker));
+    }
     let path = crate::storage::development_database_path()?.with_file_name("installation.json");
     let data: serde_json::Value =
         serde_json::from_slice(&std::fs::read(&path).map_err(|_| BUSY)?).map_err(|_| BUSY)?;
@@ -219,6 +224,21 @@ pub async fn revoke_peer(
         .map_err(|_| "Revocación sin confirmar. Actualiza el aula.")?
         .map_err(|_| "No se pudo revocar".into())
 }
+#[cfg(all(windows, debug_assertions))]
+#[path = "lab.rs"]
+pub mod lab;
+#[cfg(not(all(windows, debug_assertions)))]
+pub mod lab {
+    #[tauri::command]
+    pub fn request_local() -> Result<String, String> {
+        Err("Solo en Windows de desarrollo".into())
+    }
+    #[tauri::command]
+    pub fn student_link() -> Result<String, String> {
+        Err("Solo en Windows de desarrollo".into())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

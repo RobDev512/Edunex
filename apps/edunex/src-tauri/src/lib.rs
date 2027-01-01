@@ -39,6 +39,8 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             storage_status,
+            classroom::lab::request_local,
+            classroom::lab::student_link,
             classroom::presence,
             classroom::roster,
             classroom::revoke_peer,

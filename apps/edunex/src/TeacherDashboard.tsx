@@ -60,6 +60,13 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
     void refresh();
     return () => { live = false; window.clearTimeout(timer); };
   }, []);
+  const [request, setRequest] = useState({id:"", text:""});
+  async function invite(id:string) {
+    try {
+      const code = await invoke<string>("request_local",{id});
+      setRequest({id,text:"Compara en el estudiante · " + code + " · Válido 90 s"});
+    } catch(e) { setRequest({id,text:String(e)}); }
+  }
   async function revoke(id: string) {
     try {
       await invoke("revoke_peer", { id });
@@ -311,7 +318,7 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
           <div className="content-heading">
             <div>
               <h1>Equipos del aula</h1>
-              <p>{devices.filter(d => d.online).length} en línea · {devices.length} registros</p>
+              <p>{devices.filter(d => d.online).length} en línea · {devices.length} {devices.length === 1 ? "registro" : "registros"}</p>
             </div>
 
             <div className="view-controls">
@@ -411,6 +418,10 @@ function TeacherDashboard({ theme, toggleTheme, onBack }: { theme: "dark" | "lig
               <>
                 {renderScreen(preview)}
                 <p>{preview.group} · {preview.id}</p>
+                {preview.group === "Sin verificar" && <div>
+                  <button className="secondary-button" onClick={() => void invite(preview.id)}>Solicitar vínculo en esta PC</button>
+                  {request.id === preview.id && <p role="status">{request.text}</p>}
+                </div>}
                 {preview.group === "Vinculados" && <details><summary>Revocar vínculo</summary>
                   <button className="secondary-button" onClick={() => void revoke(preview.id)}>Confirmar revocación</button>
                 </details>}

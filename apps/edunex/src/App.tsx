@@ -2,7 +2,7 @@ import Presence from "./Presence";
 import { EyeOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
-  Monitor, WifiOff, Settings2,
+  Monitor, Settings2,
 } from "lucide-react";
 
 import { invoke } from "@tauri-apps/api/core";
@@ -115,14 +115,6 @@ function App() {
               Este equipo podrá conectarse a un docente autorizado
               mediante la red local.
             </p>
-
-            <div className="student-status">
-              <WifiOff size={24} />
-              <div>
-                <strong>Sin conexión</strong>
-                <p>No hay una sesión de aula activa.</p>
-              </div>
-            </div>
 
             <div className="student-status">
               <EyeOff size={24} />
